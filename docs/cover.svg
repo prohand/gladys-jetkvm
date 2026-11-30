@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27272a"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- Faint grid: the local network. -->
+  <g stroke="#334155" stroke-width="1" opacity="0.35">
+    <path d="M0 89H800M0 178H800M0 267H800M0 356H800M0 445H800"/>
+    <path d="M100 0V534M200 0V534M300 0V534M400 0V534M500 0V534M600 0V534M700 0V534"/>
+  </g>
+
+  <!-- Monitor of the remote computer. -->
+  <g transform="translate(455 92)">
+    <rect x="0" y="0" width="280" height="180" rx="14" fill="#0f172a" stroke="#94a3b8" stroke-width="6"/>
+    <rect x="16" y="16" width="248" height="148" rx="6" fill="url(#screen)"/>
+    <!-- A terminal prompt on the remote screen. -->
+    <g fill="#e0f2fe" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="700">
+      <text x="34" y="52">BIOS setup</text>
+    </g>
+    <rect x="34" y="70" width="150" height="10" rx="5" fill="#bfdbfe" opacity="0.8"/>
+    <rect x="34" y="92" width="110" height="10" rx="5" fill="#bfdbfe" opacity="0.6"/>
+    <rect x="34" y="114" width="180" height="10" rx="5" fill="#bfdbfe" opacity="0.6"/>
+    <rect x="34" y="136" width="14" height="18" fill="#f8fafc"/>
+    <path d="M120 180 L110 222 H170 L160 180 Z" fill="#94a3b8"/>
+    <rect x="90" y="218" width="100" height="12" rx="6" fill="#94a3b8"/>
+  </g>
+
+  <!-- The JetKVM box, with its small screen. -->
+  <g transform="translate(470 352)">
+    <rect x="0" y="0" width="250" height="110" rx="22" fill="url(#box)" stroke="#52525b" stroke-width="3"/>
+    <rect x="24" y="22" width="96" height="66" rx="8" fill="#020617" stroke="#3f3f46" stroke-width="2"/>
+    <circle cx="72" cy="47" r="10" fill="#22c55e"/>
+    <rect x="44" y="64" width="56" height="8" rx="4" fill="#60a5fa"/>
+    <!-- Ports: HDMI, USB-C, Ethernet. -->
+    <rect x="142" y="30" width="40" height="16" rx="4" fill="#18181b" stroke="#71717a" stroke-width="2"/>
+    <rect x="196" y="30" width="30" height="16" rx="8" fill="#18181b" stroke="#71717a" stroke-width="2"/>
+    <rect x="142" y="60" width="34" height="26" rx="3" fill="#18181b" stroke="#71717a" stroke-width="2"/>
+    <circle cx="210" cy="74" r="6" fill="#f59e0b"/>
+  </g>
+
+  <!-- Link between the box and the monitor (HDMI capture). -->
+  <path d="M595 352 V330" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+
+  <!-- Title. -->
+  <g font-family="DejaVu Sans, Arial, Helvetica, sans-serif" fill="#f8fafc">
+    <text x="60" y="230" font-size="86" font-weight="700" letter-spacing="-2">JetKVM</text>
+    <text x="64" y="282" font-size="28" fill="#93c5fd">IP KVM · local network</text>
+    <text x="64" y="330" font-size="24" fill="#cbd5e1">for Gladys Assistant</text>
+  </g>
+
+  <!-- Readings, as small pills. -->
+  <g font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="700">
+    <rect x="60" y="380" width="120" height="44" rx="22" fill="#1e3a8a"/>
+    <text x="120" y="409" text-anchor="middle" fill="#dbeafe">47 °C</text>
+    <rect x="196" y="380" width="120" height="44" rx="22" fill="#14532d"/>
+    <text x="256" y="409" text-anchor="middle" fill="#dcfce7">Online</text>
+    <rect x="332" y="380" width="110" height="44" rx="22" fill="#3f3f46"/>
+    <text x="387" y="409" text-anchor="middle" fill="#f4f4f5">v0.4</text>
+  </g>
+</svg>

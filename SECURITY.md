@@ -19,6 +19,9 @@ Include, when you can:
 - what an attacker can do, and the steps to reproduce it;
 - the log lines that help (remove tokens, passwords and addresses first).
 
+Never send the password of your JetKVM: the integration never needs it to
+reproduce a problem.
+
 The fix ships as a new version of the integration, and the advisory is published
 once users can update.
 
@@ -27,5 +30,7 @@ once users can update.
 In scope: the code of this repository and the Docker image it publishes.
 
 Out of scope: Gladys Assistant itself (report to
-[GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and
-the third-party services and APIs this integration talks to.
+[GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)), the
+JetKVM firmware (report to [JetKVM](https://github.com/jetkvm/kvm/security)) and
+the third-party `api-setup.sh` script (report to
+[HomeAssistant-JetKVM](https://github.com/Poshy163/HomeAssistant-JetKVM)).

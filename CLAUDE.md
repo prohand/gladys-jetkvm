@@ -31,16 +31,17 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          SDK wiring only: creates the client, registers src/app.js, connects
+src/app.js                        every handler (scan, poll, action, scene action, widget, config)
+src/jetkvmClient.js               local HTTP client: api-setup.sh API (:8800) + /metrics (:80)
+src/devices/index.js              JetKVM hub: discovery, polls, scene triggers, transport badges
+src/devices/jetkvm.js             JetKVM device type: platform id, discovery payload, states
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/*.md                         user documentation (en, fr, de, es), re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake JetKVM (test/fakeJetKvm.js)
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

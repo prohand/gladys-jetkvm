@@ -7,10 +7,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { DEVICE_BLUEPRINTS, SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
+import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
+import { SCENE_TRIGGER_KEYS } from '../src/devices/index.js';
 import { SCENE_ACTIONS } from '../src/scenes.js';
 import { WIDGETS } from '../src/widgets.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
+import { registerIntegration } from '../src/app.js';
+import { createFakeNetwork, noSleep } from './fakeJetKvm.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -29,8 +32,7 @@ const allFields = [
   ...(manifest.widgets ?? []).flatMap((widget) => widget.settings ?? []),
 ];
 
-// Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const LANGUAGES = ['de', 'en', 'es', 'fr'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -57,14 +59,53 @@ function isAtLeast(version, required) {
   return true;
 }
 
-test('every manifest action has a registered handler', () => {
-  const handled = new Set([
-    ...DEVICE_BLUEPRINTS.flatMap((bp) => Object.keys(bp.actions ?? {})),
-    ...REGISTRY_LEVEL_ACTIONS,
-  ]);
+test('every manifest action has a registered handler', async () => {
+  // Run the real wiring on the fake Gladys: an action without a handler is
+  // acked "not implemented".
+  const gladys = createFakeGladys();
+  registerIntegration(gladys, { fetch: createFakeNetwork().fetch, sleep: noSleep });
   for (const action of manifest.actions ?? []) {
-    assert.ok(handled.has(action.key), `manifest action "${action.key}" has no handler`);
+    const ack = await gladys.fake.action(action.key, {});
+    assert.ok(
+      !/not implemented/i.test(ack.error ?? ''),
+      `manifest action "${action.key}" has no handler`,
+    );
   }
+});
+
+test('every multi-language text of the manifest exists in en, fr, de and es', () => {
+  // Walk the whole manifest: every object carrying an `en` text is a
+  // multi-language text (label, description, placeholder, options...).
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((child, index) => walk(child, `${path}[${index}]`));
+      return;
+    }
+    if (!node || typeof node !== 'object') {
+      return;
+    }
+    if (typeof node.en === 'string') {
+      const languages = Object.keys(node).sort();
+      if (languages.join() !== LANGUAGES.join()) {
+        missing.push(`${path}: ${languages.join(', ')}`);
+      }
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) {
+      walk(child, path ? `${path}.${key}` : key);
+    }
+  };
+  walk(manifest, '');
+  assert.deepEqual(missing, []);
+});
+
+test('the integration only talks to the local network', () => {
+  // A single transport: no "prefer the local connection" toggle, and the
+  // reserved GLADYS_PREFER_LOCAL key is not used.
+  assert.deepEqual(manifest.transports, ['local']);
+  assert.ok(!('GLADYS_PREFER_LOCAL' in DEFAULT_CONFIG));
+  assert.equal(manifest.countries, undefined, 'a JetKVM works in every country');
 });
 
 test('declaring catalog categories requires Gladys >= 4.86.0', () => {

@@ -3,177 +3,403 @@
   "type": "device",
   "name": "JetKVM",
   "description": {
-    "en": "KVM IP JetKVM",
-    "fr": "Intégration JetKVM pour Gladys Assistant.",
-    "de": "JetKVM-Integration für Gladys Assistant.",
-    "es": "Integración de JetKVM para Gladys Assistant."
+    "en": "Monitor your JetKVM IP KVM on the local network: temperature, uptime, firmware, alerts.",
+    "fr": "Surveillez votre KVM IP JetKVM en local : température, uptime, firmware, alertes.",
+    "de": "Überwachen Sie Ihren JetKVM IP-KVM lokal: Temperatur, Laufzeit, Firmware, Alarme.",
+    "es": "Supervise su KVM IP JetKVM en local: temperatura, tiempo activo, firmware, alertas."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-jetkvm:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-jetkvm/main/cover.png",
   "categories": ["servers"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Para empezar"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The JetKVM firmware has no public API: like the Home Assistant integration, Gladys reads the small local API that the api-setup.sh script installs on the JetKVM (port 8800). Enable SSH in the JetKVM settings, run the script once over SSH (see the documentation), then type the address of your JetKVM below.",
+        "fr": "Le firmware JetKVM n'a pas d'API publique : comme l'intégration Home Assistant, Gladys lit la petite API locale que le script api-setup.sh installe sur le JetKVM (port 8800). Activez SSH dans les réglages du JetKVM, lancez le script une fois en SSH (voir la documentation), puis saisissez l'adresse de votre JetKVM ci-dessous.",
+        "de": "Die JetKVM-Firmware hat keine öffentliche API: Wie die Home-Assistant-Integration liest Gladys die kleine lokale API, die das Skript api-setup.sh auf dem JetKVM installiert (Port 8800). Aktivieren Sie SSH in den JetKVM-Einstellungen, führen Sie das Skript einmal per SSH aus (siehe Dokumentation) und geben Sie dann unten die Adresse Ihres JetKVM ein.",
+        "es": "El firmware de JetKVM no tiene API pública: como la integración de Home Assistant, Gladys lee la pequeña API local que el script api-setup.sh instala en el JetKVM (puerto 8800). Active SSH en los ajustes del JetKVM, ejecute el script una vez por SSH (vea la documentación) y escriba abajo la dirección de su JetKVM."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/Poshy163/HomeAssistant-JetKVM#readme",
+          "label": {
+            "en": "api-setup.sh script",
+            "fr": "Script api-setup.sh",
+            "de": "Skript api-setup.sh",
+            "es": "Script api-setup.sh"
+          }
+        },
+        {
+          "url": "https://jetkvm.com/docs",
+          "label": {
+            "en": "JetKVM documentation",
+            "fr": "Documentation JetKVM",
+            "de": "JetKVM-Dokumentation",
+            "es": "Documentación de JetKVM"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "hosts",
+      "type": "string",
+      "label": {
+        "en": "JetKVM addresses",
+        "fr": "Adresses des JetKVM",
+        "de": "JetKVM-Adressen",
+        "es": "Direcciones de los JetKVM"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "IP address or hostname of each JetKVM, separated by commas.",
+        "fr": "Adresse IP ou nom d'hôte de chaque JetKVM, séparés par des virgules.",
+        "de": "IP-Adresse oder Hostname jedes JetKVM, durch Kommas getrennt.",
+        "es": "Dirección IP o nombre de host de cada JetKVM, separados por comas."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50, jetkvm-office.local",
+        "fr": "ex. 192.168.1.50, jetkvm-bureau.local",
+        "de": "z. B. 192.168.1.50, jetkvm-buero.local",
+        "es": "p. ej. 192.168.1.50, jetkvm-oficina.local"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "api_port",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "API port",
+        "fr": "Port de l'API",
+        "de": "API-Port",
+        "es": "Puerto de la API"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "description": {
+        "en": "Port of the API installed by api-setup.sh (8800 unless you changed it).",
+        "fr": "Port de l'API installée par api-setup.sh (8800 sauf si vous l'avez changé).",
+        "de": "Port der von api-setup.sh installierten API (8800, sofern nicht geändert).",
+        "es": "Puerto de la API instalada por api-setup.sh (8800 salvo que lo haya cambiado)."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 8800,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "JetKVM password (optional)",
+        "fr": "Mot de passe du JetKVM (facultatif)",
+        "de": "JetKVM-Passwort (optional)",
+        "es": "Contraseña del JetKVM (opcional)"
+      },
+      "description": {
+        "en": "Password of the JetKVM web interface. Optional: it unlocks the JetKVM Cloud and time sync status.",
+        "fr": "Mot de passe de l'interface web du JetKVM. Facultatif : il donne l'état de JetKVM Cloud et de l'heure.",
+        "de": "Passwort der JetKVM-Weboberfläche. Optional: liefert den Status von JetKVM Cloud und Zeitsync.",
+        "es": "Contraseña de la interfaz web del JetKVM. Opcional: da el estado de JetKVM Cloud y de la hora."
+      },
+      "required": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often each JetKVM is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de chaque JetKVM, en secondes (une minute minimum).",
+        "de": "Wie oft jeder JetKVM gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de cada JetKVM, en segundos (un minuto como mínimo)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "connection_changed",
+      "label": {
+        "en": "JetKVM online or offline",
+        "fr": "JetKVM en ligne ou hors ligne",
+        "de": "JetKVM online oder offline",
+        "es": "JetKVM en línea o sin conexión"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A JetKVM stopped answering on the network, or answers again.",
+        "fr": "Un JetKVM ne répond plus sur le réseau, ou répond de nouveau.",
+        "de": "Ein JetKVM antwortet nicht mehr im Netzwerk oder wieder.",
+        "es": "Un JetKVM dejó de responder en la red o vuelve a responder."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
         },
         {
-          "key": "target",
+          "key": "status",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            },
+            {
+              "value": "online",
+              "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "status",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "host",
+          "type": "string",
+          "label": { "en": "Address", "fr": "Adresse", "de": "Adresse", "es": "Dirección" }
+        }
+      ]
+    },
+    {
+      "key": "rebooted",
+      "label": {
+        "en": "JetKVM restarted",
+        "fr": "JetKVM redémarré",
+        "de": "JetKVM neu gestartet",
+        "es": "JetKVM reiniciado"
+      },
+      "description": {
+        "en": "The uptime of a JetKVM went back to zero: it restarted.",
+        "fr": "Le temps de fonctionnement d'un JetKVM est revenu à zéro : il a redémarré.",
+        "de": "Die Laufzeit eines JetKVM ist auf null zurückgegangen: Er wurde neu gestartet.",
+        "es": "El tiempo activo de un JetKVM volvió a cero: se ha reiniciado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "uptime_seconds",
+          "type": "number",
+          "label": {
+            "en": "Uptime (s)",
+            "fr": "Allumé depuis (s)",
+            "de": "Laufzeit (s)",
+            "es": "Tiempo activo (s)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "firmware_updated",
+      "label": {
+        "en": "JetKVM firmware updated",
+        "fr": "Firmware JetKVM mis à jour",
+        "de": "JetKVM-Firmware aktualisiert",
+        "es": "Firmware de JetKVM actualizado"
+      },
+      "description": {
+        "en": "The app or system version of a JetKVM changed.",
+        "fr": "La version de l'application ou du système d'un JetKVM a changé.",
+        "de": "Die App- oder Systemversion eines JetKVM hat sich geändert.",
+        "es": "La versión de la app o del sistema de un JetKVM ha cambiado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "app_version",
+          "type": "string",
+          "label": {
+            "en": "App version",
+            "fr": "Version de l'application",
+            "de": "App-Version",
+            "es": "Versión de la app"
+          }
+        },
+        {
+          "key": "previous_app_version",
+          "type": "string",
+          "label": {
+            "en": "Previous app version",
+            "fr": "Version précédente de l'application",
+            "de": "Vorherige App-Version",
+            "es": "Versión anterior de la app"
+          }
+        },
+        {
+          "key": "system_version",
+          "type": "string",
+          "label": {
+            "en": "System version",
+            "fr": "Version du système",
+            "de": "Systemversion",
+            "es": "Versión del sistema"
+          }
+        },
+        {
+          "key": "previous_system_version",
+          "type": "string",
+          "label": {
+            "en": "Previous system version",
+            "fr": "Version précédente du système",
+            "de": "Vorherige Systemversion",
+            "es": "Versión anterior del sistema"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_kvm",
+      "label": {
+        "en": "Read a JetKVM",
+        "fr": "Lire un JetKVM",
+        "de": "JetKVM auslesen",
+        "es": "Leer un JetKVM"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read a JetKVM now and pass its status to the next actions.",
+        "fr": "Lit un JetKVM maintenant et passe son état aux actions suivantes.",
+        "de": "Liest einen JetKVM sofort und gibt seinen Status an die nächsten Aktionen weiter.",
+        "es": "Lee un JetKVM ahora y pasa su estado a las acciones siguientes."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "online",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        },
+        {
+          "key": "uptime_seconds",
+          "type": "number",
+          "label": {
+            "en": "Uptime (s)",
+            "fr": "Allumé depuis (s)",
+            "de": "Laufzeit (s)",
+            "es": "Tiempo activo (s)"
+          }
+        },
+        {
+          "key": "app_version",
+          "type": "string",
+          "label": {
+            "en": "App version",
+            "fr": "Version de l'application",
+            "de": "App-Version",
+            "es": "Versión de la app"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "kvm_status",
+      "label": {
+        "en": "JetKVM status",
+        "fr": "État du JetKVM",
+        "de": "JetKVM-Status",
+        "es": "Estado del JetKVM"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Connection, temperature, memory, storage, uptime and firmware of a JetKVM.",
+        "fr": "Connexion, température, mémoire, stockage, durée de fonctionnement et firmware d'un JetKVM.",
+        "de": "Verbindung, Temperatur, Speicher, Speicherplatz, Laufzeit und Firmware eines JetKVM.",
+        "es": "Conexión, temperatura, memoria, almacenamiento, tiempo activo y firmware de un JetKVM."
+      },
+      "icon": "monitor",
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
+        }
+      ],
+      "action_timeout_seconds": 30
     }
   ]
 }
