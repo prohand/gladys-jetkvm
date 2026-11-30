@@ -8,8 +8,8 @@
     "de": "Überwachen Sie Ihren JetKVM IP-KVM lokal: Temperatur, Laufzeit, Firmware, Alarme.",
     "es": "Supervise su KVM IP JetKVM en local: temperatura, tiempo activo, firmware, alertas."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-jetkvm:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-jetkvm:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-jetkvm/main/cover.png",
   "categories": ["servers"],
@@ -164,7 +164,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
+          "label": {
+            "en": "JetKVM",
+            "fr": "JetKVM",
+            "de": "JetKVM",
+            "es": "JetKVM"
+          }
         },
         {
           "key": "status",
@@ -187,7 +192,12 @@
             },
             {
               "value": "online",
-              "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
             }
           ]
         }
@@ -206,7 +216,12 @@
         {
           "key": "host",
           "type": "string",
-          "label": { "en": "Address", "fr": "Adresse", "de": "Adresse", "es": "Dirección" }
+          "label": {
+            "en": "Address",
+            "fr": "Adresse",
+            "de": "Adresse",
+            "es": "Dirección"
+          }
         }
       ]
     },
@@ -229,7 +244,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
+          "label": {
+            "en": "JetKVM",
+            "fr": "JetKVM",
+            "de": "JetKVM",
+            "es": "JetKVM"
+          }
         }
       ],
       "variables": [
@@ -264,7 +284,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
+          "label": {
+            "en": "JetKVM",
+            "fr": "JetKVM",
+            "de": "JetKVM",
+            "es": "JetKVM"
+          }
         }
       ],
       "variables": [
@@ -332,7 +357,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" },
+          "label": {
+            "en": "JetKVM",
+            "fr": "JetKVM",
+            "de": "JetKVM",
+            "es": "JetKVM"
+          },
           "required": true
         }
       ],
@@ -340,7 +370,12 @@
         {
           "key": "online",
           "type": "boolean",
-          "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
         },
         {
           "key": "temperature",
@@ -396,7 +431,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "JetKVM", "fr": "JetKVM", "de": "JetKVM", "es": "JetKVM" }
+          "label": {
+            "en": "JetKVM",
+            "fr": "JetKVM",
+            "de": "JetKVM",
+            "es": "JetKVM"
+          }
         }
       ],
       "action_timeout_seconds": 30

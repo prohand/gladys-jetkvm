@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
 - First version of the JetKVM integration, created from the Gladys JavaScript template.
@@ -30,4 +32,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, the Open-Meteo weather example and the example scene trigger, scene action and widget of the template.
 
-[Unreleased]: https://github.com/prohand/gladys-jetkvm/commits/main
+[Unreleased]: https://github.com/prohand/gladys-jetkvm/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-jetkvm/releases/tag/v1.1.0
