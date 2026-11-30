@@ -1,41 +1,41 @@
 // -----------------------------------------------------------------------------
 // Scene actions (SDK v0.14+, Gladys 5.1+).
 //
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
-// `gladys.onSceneAction(key, ...)`.
+// Each action declared in the manifest `scene_actions` field is handled here,
+// keyed by the same `key`; index.js registers every entry with
+// `gladys.onSceneAction(key, ...)`. The handler receives the RESOLVED fields
+// and resolves the declared `outputs` (scalars only).
 //
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
+// Scene TRIGGERS are fired by the polls, see src/devices/index.js.
 //
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// A refresh asked by a scene never fires a scene event: a scene bound to that
+// event would loop through the integration.
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
 
 const logger = createLogger({ name: 'scenes' });
 
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  /**
+   * Read a JetKVM now and hand its main values to the next actions of the
+   * scene. An unreachable JetKVM is not a failure: `online` is false, and the
+   * scene author gates the following actions on it.
+   */
+  async refresh_kvm(gladys, { fields, config, hub }) {
+    logger.info(`Scene action refresh_kvm <- ${fields.device}`);
+    const snapshot = await hub.refresh(gladys, fields.device, config);
+    if (!snapshot) {
+      throw new Error(`${fields.device} is not a JetKVM of this integration`);
+    }
+    const outputs = { online: snapshot.online === true };
+    if (snapshot.online) {
+      if (Number.isFinite(snapshot.temperature)) outputs.temperature = snapshot.temperature;
+      if (Number.isFinite(snapshot.uptimeSeconds)) {
+        outputs.uptime_seconds = Math.floor(snapshot.uptimeSeconds);
+      }
+      if (snapshot.appVersion) outputs.app_version = snapshot.appVersion;
+    }
+    return outputs;
   },
 };

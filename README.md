@@ -1,12 +1,12 @@
 # JetKVM
 
-KVM IP JetKVM
+Monitor your JetKVM IP KVMs from Gladys, on the local network: temperature, uptime, free memory and storage, firmware versions, JetKVM Cloud and time sync status, with scene triggers (offline, restart, firmware update), a scene action and a dashboard widget.
 
-_Intégration JetKVM pour Gladys Assistant._
+_Surveillez vos KVM IP JetKVM depuis Gladys, en local._
+
+The integration reproduces the community Home Assistant integration [HomeAssistant-JetKVM](https://github.com/Poshy163/HomeAssistant-JetKVM): it reads the local API that its `api-setup.sh` script installs on the JetKVM (see the documentation).
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
-
-> Status: in development. Follow the progress in the [issues](https://github.com/prohand/gladys-jetkvm/issues).
 
 ## Install
 
