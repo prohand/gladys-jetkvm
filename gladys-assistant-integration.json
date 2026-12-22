@@ -8,8 +8,8 @@
     "de": "Überwachen Sie Ihren JetKVM IP-KVM lokal: Temperatur, Laufzeit, Firmware, Alarme.",
     "es": "Supervise su KVM IP JetKVM en local: temperatura, tiempo activo, firmware, alertas."
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/prohand/gladys-jetkvm:1.1.0",
+  "version": "1.1.1",
+  "docker_image": "ghcr.io/prohand/gladys-jetkvm:1.1.1",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-jetkvm/main/cover.png",
   "categories": ["servers"],
